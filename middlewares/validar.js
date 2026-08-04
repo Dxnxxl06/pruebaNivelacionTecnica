@@ -1,0 +1,24 @@
+const estado = ["pendiente", "en_progreso", "completada"];
+const prioridad = ["baja", "media", "alta"];
+const tiempoEstimado = -1
+
+function validarTarea(req, res, next) {
+
+    if (!req.body.titulo || req.body.titulo === "") {
+        return res.status(400).json({ error: "El título de la tarea no puede estar vacío." });
+    }
+    if (req.body.estado && !estado.includes(req.body.estado)) {
+        return res.status(400).json({ error: " El estado de la tarea no es válido. Los estados válidos son: pendiente, en_progreso, completada." });
+    } 
+    if (req.body.prioridad && !prioridad.includes(req.body.prioridad)) {
+        return res.status(400).json({ error: "La prioridad de la tarea no es válida. Las prioridades válidas son: baja, media, alta." });
+
+    }
+    if (req.body.tiempoEstimado && !tiempoEstimado.includes(req.body.tiempoEstimado)) {
+        return res.status(400).json({ error: "El tiempo estimado no puede estar vacio"})
+    }
+    next();
+
+}
+
+module.exports = validarTarea;
