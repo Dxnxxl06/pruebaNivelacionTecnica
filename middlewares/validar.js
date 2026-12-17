@@ -1,6 +1,5 @@
 const estado = ["pendiente", "en_progreso", "completada"];
 const prioridad = ["baja", "media", "alta"];
-const tiempoEstimado = -1
 
 function validarTarea(req, res, next) {
 
@@ -14,8 +13,9 @@ function validarTarea(req, res, next) {
         return res.status(400).json({ error: "La prioridad de la tarea no es válida. Las prioridades válidas son: baja, media, alta." });
 
     }
-    if (req.body.tiempoEstimado && !tiempoEstimado.includes(req.body.tiempoEstimado)) {
-        return res.status(400).json({ error: "El tiempo estimado no puede estar vacio"})
+    const { tiempoEstimado } = req.body;
+    if (tiempoEstimado !== undefined && (typeof tiempoEstimado !== "number" || !Number.isFinite(tiempoEstimado) || tiempoEstimado <= 0)) {
+        return res.status(400).json({ error: "El tiempo estimado debe ser un número positivo (minutos)." });
     }
     next();
 

@@ -19,7 +19,7 @@ function crearTarea(req, res) {
         descripcion: descripcion,
         estado: estado || "pendiente", 
         prioridad: prioridad || "media",
-        tiempoEstimado: tiempoEstimado.toISOString() ,
+        tiempoEstimado: tiempoEstimado ?? null,
         fechaCreacion: new Date().toISOString()
     }
     tareas.push(nuevaTarea); 
